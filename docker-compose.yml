@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    environment:
+      - PORT=4000
+      - MONGODB_URI=mongodb://mongo:27017/min_task_api
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=change_me
+      - JWT_EXPIRES_IN=7d
+      - NODE_ENV=production
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+      - redis
+  mongo:
+    image: mongo:7
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - '6379:6379'
+
+volumes:
+  mongo_data:
+
